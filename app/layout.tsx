@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Poppins, Plus_Jakarta_Sans, Caveat } from "next/font/google"
 import { Toaster } from "sonner"
+import { SiteAnalytics } from "@/components/analytics/SiteAnalytics"
 import { Header } from "@/components/layout/Header"
 import { Footer } from "@/components/layout/Footer"
 import { JsonLd } from "@/components/seo/JsonLd"
@@ -100,6 +101,7 @@ export default function RootLayout({
         <main>{children}</main>
         <Footer />
         <Toaster position="bottom-right" richColors />
+        <SiteAnalytics />
       </body>
     </html>
   )
