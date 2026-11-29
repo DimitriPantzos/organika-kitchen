@@ -110,6 +110,16 @@ export function Footer() {
                   Contact Us
                 </Link>
               </li>
+              <li>
+                <Link href="/about" className="text-white/50 hover:text-white">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="text-white/50 hover:text-white">
+                  Privacy
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

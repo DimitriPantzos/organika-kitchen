@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { TaglineMarquee } from "@/components/brand/TaglineMarquee"
 import { MenuCategories } from "@/components/brand/MenuCategories"
-import { LOCATION } from "@/lib/locations"
+import { BRAND, LOCATION } from "@/lib/locations"
 import { LocationMap } from "@/components/brand/LocationMap"
 import {
   Avocado,
@@ -132,6 +132,50 @@ export default function HomePage() {
               text: item.answer,
             },
           })),
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Restaurant",
+          name: BRAND.name,
+          url: BRAND.url,
+          telephone: `+1${LOCATION.phone}`,
+          servesCuisine: ["Vegan", "Organic"],
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: LOCATION.address,
+            addressLocality: LOCATION.city,
+            addressRegion: LOCATION.state,
+            postalCode: LOCATION.zip,
+            addressCountry: "US",
+          },
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: LOCATION.geo.lat,
+            longitude: LOCATION.geo.lng,
+          },
+          openingHoursSpecification: [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+              ],
+              opens: "08:00",
+              closes: "19:00",
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: "Sunday",
+              opens: "08:00",
+              closes: "17:00",
+            },
+          ],
         }}
       />
 
