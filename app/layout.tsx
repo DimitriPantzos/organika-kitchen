@@ -31,7 +31,7 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   metadataBase: new URL(BRAND.url),
   title: {
-    default: "Organika Kitchen | Plant-Based & Organic Restaurant in Southport CT",
+    default: "Organika Kitchen | Vegan, Plant-Based & Organic Restaurant in Southport CT",
     template: "%s | Organika Kitchen",
   },
   description: BRAND.description,

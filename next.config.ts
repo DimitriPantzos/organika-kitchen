@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.organikact.com" }],
+        destination: "https://organikact.com/:path*",
+        permanent: true,
+      },
     ]
   },
 }
