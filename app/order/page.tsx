@@ -3,15 +3,14 @@ import { ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { LOCATION, BRAND } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Schedule Pickup",
   description:
     "Order ahead from Organika Kitchen in Southport, CT. Schedule pickup for plant-based smoothies, bowls, burgers, baked goods, and grab-and-go meals.",
-  alternates: {
-    canonical: `${BRAND.url}/order`,
-  },
-}
+  path: "/order",
+})
 
 export default function OrderPage() {
   return (

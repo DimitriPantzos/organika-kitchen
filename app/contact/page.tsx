@@ -4,17 +4,16 @@ import { Card, CardContent } from "@/components/ui/card"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { ContactForm } from "@/components/forms/ContactForm"
 import { LOCATION, SOCIAL, BRAND } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 import { LocationMap } from "@/components/brand/LocationMap"
 import { JsonLd } from "@/components/seo/JsonLd"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us | Location, Hours & Directions",
   description:
     "Contact Organika Kitchen in Southport, CT. Located at 3546 Post Rd. Find hours, directions, and phone number.",
-  alternates: {
-    canonical: `${BRAND.url}/contact`,
-  },
-}
+  path: "/contact",
+})
 
 export default function ContactPage() {
   return (
@@ -28,6 +27,12 @@ export default function ContactPage() {
           name: BRAND.name,
           description: BRAND.description,
           url: BRAND.url,
+          image: [
+            `${BRAND.url}/food/taco-bowl-radishes.jpg`,
+            `${BRAND.url}/food/acai-bowls-overhead.jpg`,
+            `${BRAND.url}/food/plant-burger-fries.jpg`,
+          ],
+          sameAs: [SOCIAL.instagram, SOCIAL.facebook],
           telephone: `+1${LOCATION.phone}`,
           address: {
             "@type": "PostalAddress",

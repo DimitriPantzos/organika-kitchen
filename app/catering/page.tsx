@@ -4,15 +4,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { CateringForm } from "@/components/forms/CateringForm"
 import { BRAND } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Plant-Based Catering in Southport CT",
   description:
     "Organika Kitchen catering for events of all sizes. Plant-based platters, smoothie bars, acai bowls, and healthy grab-and-go options. Get a free quote.",
-  alternates: {
-    canonical: `${BRAND.url}/catering`,
-  },
-}
+  path: "/catering",
+})
 
 const PACKAGES = [
   {

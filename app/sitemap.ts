@@ -3,7 +3,6 @@ import { BRAND } from "@/lib/locations"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = BRAND.url
-  const lastModified = new Date()
 
   const pages: Array<{
     path: string
@@ -21,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return pages.map((page) => ({
     url: `${baseUrl}${page.path}`,
-    lastModified,
     changeFrequency: page.changeFrequency,
     priority: page.priority,
   }))

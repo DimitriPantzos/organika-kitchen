@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { Leaf, Heart, Clock, Sprout } from "lucide-react"
@@ -5,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { TaglineMarquee } from "@/components/brand/TaglineMarquee"
 import { MenuCategories } from "@/components/brand/MenuCategories"
-import { BRAND, LOCATION } from "@/lib/locations"
+import { BRAND, LOCATION, SOCIAL } from "@/lib/locations"
 import { LocationMap } from "@/components/brand/LocationMap"
 import {
   Avocado,
@@ -30,6 +31,9 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { JsonLd } from "@/components/seo/JsonLd"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata: Metadata = pageMetadata({ path: "/" })
 
 const DIFFERENTIATORS = [
   {
@@ -139,7 +143,14 @@ export default function HomePage() {
           "@context": "https://schema.org",
           "@type": "Restaurant",
           name: BRAND.name,
+          description: BRAND.description,
           url: BRAND.url,
+          image: [
+            `${BRAND.url}/food/taco-bowl-radishes.jpg`,
+            `${BRAND.url}/food/acai-bowls-overhead.jpg`,
+            `${BRAND.url}/food/plant-burger-fries.jpg`,
+          ],
+          sameAs: [SOCIAL.instagram, SOCIAL.facebook],
           telephone: `+1${LOCATION.phone}`,
           servesCuisine: ["Vegan", "Organic"],
           address: {
@@ -213,11 +224,9 @@ export default function HomePage() {
               100% Plant-Based
             </p>
 
-            <h1 className="mt-2 font-heading text-6xl font-extrabold tracking-tight text-charcoal-800 sm:text-7xl lg:text-8xl">
-              Organika
-            </h1>
-            <h1 className="font-heading text-6xl font-extrabold tracking-tight text-sage-600 sm:text-7xl lg:text-8xl">
-              Kitchen
+            <h1 className="mt-2 font-heading text-6xl font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
+              <span className="block text-charcoal-800">Organika</span>
+              <span className="block text-sage-600">Kitchen</span>
             </h1>
 
             <p className="mt-5 text-base font-semibold uppercase tracking-[0.3em] text-charcoal-400 sm:text-lg">

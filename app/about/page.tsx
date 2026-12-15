@@ -4,14 +4,14 @@ import { Leaf, Heart, Clock, Sprout, MapPin, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { BRAND, LOCATION } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
-  description: BRAND.description,
-  alternates: {
-    canonical: `${BRAND.url}/about`,
-  },
-}
+  description:
+    "Learn about Organika Kitchen, a 100% plant-based and organic restaurant on Post Road in Southport, CT. Pure, wholesome food made with intention since 2016.",
+  path: "/about",
+})
 
 const DIFFERENTIATORS = [
   {
