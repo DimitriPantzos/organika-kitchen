@@ -4,69 +4,23 @@ import { Card, CardContent } from "@/components/ui/card"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { ContactForm } from "@/components/forms/ContactForm"
 import { LOCATION, SOCIAL, BRAND } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 import { LocationMap } from "@/components/brand/LocationMap"
-import { JsonLd } from "@/components/seo/JsonLd"
+import { RestaurantJsonLd } from "@/components/seo/RestaurantJsonLd"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us | Location, Hours & Directions",
   description:
     "Contact Organika Kitchen in Southport, CT. Located at 3546 Post Rd. Find hours, directions, and phone number.",
-  alternates: {
-    canonical: `${BRAND.url}/contact`,
-  },
-}
+  path: "/contact",
+})
 
 export default function ContactPage() {
   return (
     <>
       <BreadcrumbSchema items={[{ name: "Contact", href: "/contact" }]} />
 
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Restaurant",
-          name: BRAND.name,
-          description: BRAND.description,
-          url: BRAND.url,
-          telephone: `+1${LOCATION.phone}`,
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: LOCATION.address,
-            addressLocality: LOCATION.city,
-            addressRegion: LOCATION.state,
-            postalCode: LOCATION.zip,
-            addressCountry: "US",
-          },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: LOCATION.geo.lat,
-            longitude: LOCATION.geo.lng,
-          },
-          openingHoursSpecification: [
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-              ],
-              opens: "08:00",
-              closes: "19:00",
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: "Sunday",
-              opens: "08:00",
-              closes: "17:00",
-            },
-          ],
-          servesCuisine: ["Plant-Based", "Organic", "Vegan"],
-          priceRange: "$$",
-        }}
-      />
+      <RestaurantJsonLd />
 
       {/* Hero */}
       <section className="bg-charcoal-800 py-16 sm:py-20">

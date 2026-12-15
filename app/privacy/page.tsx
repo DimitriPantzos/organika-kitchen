@@ -1,15 +1,14 @@
 import type { Metadata } from "next"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { BRAND, LOCATION } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "How the Organika Kitchen website handles contact and catering inquiries, Google Analytics, and online orders placed with a third party.",
-  alternates: {
-    canonical: `${BRAND.url}/privacy`,
-  },
-}
+  path: "/privacy",
+})
 
 export default function PrivacyPage() {
   return (

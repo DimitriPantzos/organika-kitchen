@@ -20,22 +20,14 @@ import {
   Mango,
 } from "@/components/brand/Doodles"
 import { MenuNav } from "./MenuNav"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Full Menu | Plant-Based & Organic Food in Southport CT",
+export const metadata: Metadata = pageMetadata({
+  title: "Menu | Healthy, Plant-Based & Organic Food in Southport CT",
   description:
-    "Browse the full Organika Kitchen menu. Organic acai bowls, smoothies, fresh juices, plant-based burgers, pizza, gluten free pasta, protein bowls, and more. 100% plant-based, no refined sugars.",
-  alternates: {
-    canonical: `${BRAND.url}/menu`,
-  },
-  openGraph: {
-    title: "Menu | Organika Kitchen",
-    description:
-      "100% plant-based and organic menu. Acai bowls, smoothies, juices, burgers, pizza, pasta, protein bowls, salads, and baked goods.",
-    url: `${BRAND.url}/menu`,
-    type: "website",
-  },
-}
+    "Browse the full Organika Kitchen menu. Healthy food in Southport, CT: organic acai bowls, smoothies, fresh juices, plant-based burgers, pizza, gluten free pasta, protein bowls, and more. 100% plant-based, no refined sugars.",
+  path: "/menu",
+})
 
 function formatPrice(price: number): string {
   return price % 1 === 0 ? `$${price}.00` : `$${price.toFixed(2)}`
@@ -69,6 +61,15 @@ export default function MenuPage() {
           name: BRAND.name,
           description: BRAND.description,
           url: BRAND.url,
+          telephone: `+1${LOCATION.phone}`,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: LOCATION.address,
+            addressLocality: LOCATION.city,
+            addressRegion: LOCATION.state,
+            postalCode: LOCATION.zip,
+            addressCountry: "US",
+          },
           servesCuisine: ["Plant-Based", "Organic", "Vegan"],
           hasMenu: {
             "@type": "Menu",
@@ -98,8 +99,9 @@ export default function MenuPage() {
             Our Menu
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/70">
-            Everything is made fresh daily with organic ingredients. No refined
-            sugars, no processed oils &mdash; just wholesome, plant-based food.
+            Healthy food in Southport, CT &mdash; everything is made fresh
+            daily with organic ingredients. No refined sugars, no processed
+            oils, just wholesome, plant-based food.
           </p>
           <div className="mt-8">
             <Button

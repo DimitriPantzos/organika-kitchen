@@ -49,7 +49,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: BRAND.url,
     siteName: BRAND.name,
   },
   twitter: {
@@ -64,9 +63,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  alternates: {
-    canonical: BRAND.url,
   },
 }
 

@@ -3,15 +3,16 @@ import Link from "next/link"
 import { Leaf, Heart, Clock, Sprout, MapPin, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
+import { RestaurantJsonLd } from "@/components/seo/RestaurantJsonLd"
 import { BRAND, LOCATION } from "@/lib/locations"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "About",
-  description: BRAND.description,
-  alternates: {
-    canonical: `${BRAND.url}/about`,
-  },
-}
+export const metadata: Metadata = pageMetadata({
+  title: "About Our Organic, Plant-Based Restaurant in Southport CT",
+  description:
+    "Learn about Organika Kitchen, an organic, 100% plant-based restaurant on Post Road in Southport, CT. Pure, wholesome food made with intention since 2016.",
+  path: "/about",
+})
 
 const DIFFERENTIATORS = [
   {
@@ -48,13 +49,16 @@ export default function AboutPage() {
   return (
     <>
       <BreadcrumbSchema items={[{ name: "About", href: "/about" }]} />
+      <RestaurantJsonLd />
 
       <section className="bg-charcoal-800 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-widest text-berry-300">
             {BRAND.tagline}
           </p>
-          <h1 className="mt-3 text-4xl text-white sm:text-5xl">About</h1>
+          <h1 className="mt-3 text-4xl text-white sm:text-5xl">
+            About Organika Kitchen
+          </h1>
           <p className="mt-4 max-w-xl text-lg text-white/70">
             {BRAND.description}
           </p>

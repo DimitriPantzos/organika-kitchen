@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { Leaf, Heart, Clock, Sprout } from "lucide-react"
@@ -5,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { CTABanner } from "@/components/sections/CTABanner"
 import { TaglineMarquee } from "@/components/brand/TaglineMarquee"
 import { MenuCategories } from "@/components/brand/MenuCategories"
-import { BRAND, LOCATION } from "@/lib/locations"
+import { LOCATION } from "@/lib/locations"
 import { LocationMap } from "@/components/brand/LocationMap"
 import {
   Avocado,
@@ -30,6 +31,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion"
 import { JsonLd } from "@/components/seo/JsonLd"
+import { RestaurantJsonLd } from "@/components/seo/RestaurantJsonLd"
+import { pageMetadata } from "@/lib/seo"
+
+export const metadata: Metadata = pageMetadata({ path: "/" })
 
 const DIFFERENTIATORS = [
   {
@@ -134,50 +139,7 @@ export default function HomePage() {
           })),
         }}
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Restaurant",
-          name: BRAND.name,
-          url: BRAND.url,
-          telephone: `+1${LOCATION.phone}`,
-          servesCuisine: ["Vegan", "Organic"],
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: LOCATION.address,
-            addressLocality: LOCATION.city,
-            addressRegion: LOCATION.state,
-            postalCode: LOCATION.zip,
-            addressCountry: "US",
-          },
-          geo: {
-            "@type": "GeoCoordinates",
-            latitude: LOCATION.geo.lat,
-            longitude: LOCATION.geo.lng,
-          },
-          openingHoursSpecification: [
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-              ],
-              opens: "08:00",
-              closes: "19:00",
-            },
-            {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: "Sunday",
-              opens: "08:00",
-              closes: "17:00",
-            },
-          ],
-        }}
-      />
+      <RestaurantJsonLd />
 
       {/* Hero - Animated Doodle Wreath */}
       <section className="relative overflow-hidden bg-cream-white">
@@ -213,11 +175,9 @@ export default function HomePage() {
               100% Plant-Based
             </p>
 
-            <h1 className="mt-2 font-heading text-6xl font-extrabold tracking-tight text-charcoal-800 sm:text-7xl lg:text-8xl">
-              Organika
-            </h1>
-            <h1 className="font-heading text-6xl font-extrabold tracking-tight text-sage-600 sm:text-7xl lg:text-8xl">
-              Kitchen
+            <h1 className="mt-2 font-heading text-6xl font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
+              <span className="block text-charcoal-800">Organika</span>
+              <span className="block text-sage-600">Kitchen</span>
             </h1>
 
             <p className="mt-5 text-base font-semibold uppercase tracking-[0.3em] text-charcoal-400 sm:text-lg">
@@ -255,6 +215,26 @@ export default function HomePage() {
 
       {/* Scrolling Tagline Marquee */}
       <TaglineMarquee />
+
+      {/* Local intro */}
+      <section className="section-padding bg-cream-white">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
+          <p className="font-script text-2xl text-sage-600">
+            Welcome to Organika
+          </p>
+          <h2 className="mt-2 text-3xl sm:text-4xl">
+            A Plant-Based &amp; Organic Restaurant in Southport, CT
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Organika Kitchen is a 100% plant-based, vegan and organic
+            restaurant at {LOCATION.address} in {LOCATION.city}, Connecticut.
+            Since 2016 we&apos;ve handcrafted smoothies, acai bowls, plant
+            burgers, fresh juices, salads, baked goods, and grab-and-go meals
+            fresh daily &mdash; no refined sugars, no processed oils, just
+            real food made with intention.
+          </p>
+        </div>
+      </section>
 
       {/* Food Gallery - Bento Grid */}
       <section className="section-padding bg-cream-white">
