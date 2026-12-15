@@ -23,9 +23,9 @@ import { MenuNav } from "./MenuNav"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Full Menu | Plant-Based & Organic Food in Southport CT",
+  title: "Menu | Healthy, Plant-Based & Organic Food in Southport CT",
   description:
-    "Browse the full Organika Kitchen menu. Organic acai bowls, smoothies, fresh juices, plant-based burgers, pizza, gluten free pasta, protein bowls, and more. 100% plant-based, no refined sugars.",
+    "Browse the full Organika Kitchen menu. Healthy food in Southport, CT: organic acai bowls, smoothies, fresh juices, plant-based burgers, pizza, gluten free pasta, protein bowls, and more. 100% plant-based, no refined sugars.",
   path: "/menu",
 })
 
@@ -99,8 +99,9 @@ export default function MenuPage() {
             Our Menu
           </h1>
           <p className="mt-4 max-w-xl text-lg text-white/70">
-            Everything is made fresh daily with organic ingredients. No refined
-            sugars, no processed oils &mdash; just wholesome, plant-based food.
+            Healthy food in Southport, CT &mdash; everything is made fresh
+            daily with organic ingredients. No refined sugars, no processed
+            oils, just wholesome, plant-based food.
           </p>
           <div className="mt-8">
             <Button

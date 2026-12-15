@@ -3,7 +3,6 @@ import { Users, Utensils, Building2, PartyPopper } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { CateringForm } from "@/components/forms/CateringForm"
-import { BRAND } from "@/lib/locations"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({

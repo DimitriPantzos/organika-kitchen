@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { ExternalLink } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
-import { LOCATION, BRAND } from "@/lib/locations"
+import { LOCATION } from "@/lib/locations"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
