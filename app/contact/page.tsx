@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { ContactForm } from "@/components/forms/ContactForm"
 import { LOCATION, SOCIAL, BRAND } from "@/lib/locations"
+import { HoursExtras } from "@/components/brand/HolidayHours"
 import { pageMetadata } from "@/lib/seo"
 import { LocationMap } from "@/components/brand/LocationMap"
 import { RestaurantJsonLd } from "@/components/seo/RestaurantJsonLd"
@@ -84,6 +85,7 @@ export default function ContactPage() {
                             </span>
                           </div>
                         ))}
+                        <HoursExtras />
                       </div>
                     </div>
                   </div>

@@ -479,6 +479,10 @@
   display: none;
 }
 
+html[data-holiday-hours="expired"] .holiday-hours-note {
+  display: none !important;
+}
+
 @media (max-width: 768px) {
   .section-padding {
     padding-top: 48px;

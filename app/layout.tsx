@@ -74,6 +74,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${poppins.variable} ${jakartaSans.variable} ${caveat.variable}`}>
       <body className="min-h-screen antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var ymd=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());if(ymd>"2026-12-25"){document.documentElement.setAttribute("data-holiday-hours","expired");}}catch(e){}})();`,
+          }}
+        />
         <JsonLd
           data={{
             "@context": "https://schema.org",
