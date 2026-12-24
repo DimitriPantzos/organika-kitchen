@@ -1,14 +1,6 @@
 import { JsonLd } from "./JsonLd"
 import { BRAND, LOCATION, SOCIAL } from "@/lib/locations"
-
-function to24Hour(time: string): string {
-  const [clock, period] = time.split(" ")
-  const [rawHour, minute] = clock.split(":")
-  let hour = Number(rawHour)
-  if (period === "PM" && hour !== 12) hour += 12
-  if (period === "AM" && hour === 12) hour = 0
-  return `${String(hour).padStart(2, "0")}:${minute}`
-}
+import { HOLIDAY_HOURS, to24Hour } from "@/lib/hours"
 
 /** Groups consecutive days that share the same hours into one specification. */
 function openingHours() {
@@ -29,6 +21,16 @@ function openingHours() {
     dayOfWeek: spec.days,
     opens: spec.opens,
     closes: spec.closes,
+  }))
+}
+
+function specialOpeningHours() {
+  return HOLIDAY_HOURS.map((holiday) => ({
+    "@type": "OpeningHoursSpecification",
+    validFrom: holiday.date,
+    validThrough: holiday.date,
+    opens: holiday.closed || !holiday.open ? "00:00" : to24Hour(holiday.open),
+    closes: holiday.closed || !holiday.close ? "00:00" : to24Hour(holiday.close),
   }))
 }
 
@@ -70,6 +72,7 @@ export function RestaurantJsonLd() {
         },
         hasMap: LOCATION.googleMapsUrl,
         openingHoursSpecification: openingHours(),
+        specialOpeningHoursSpecification: specialOpeningHours(),
         menu: `${BRAND.url}/menu`,
       }}
     />

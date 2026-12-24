@@ -7,6 +7,7 @@ import { CTABanner } from "@/components/sections/CTABanner"
 import { TaglineMarquee } from "@/components/brand/TaglineMarquee"
 import { MenuCategories } from "@/components/brand/MenuCategories"
 import { LOCATION } from "@/lib/locations"
+import { HoursExtras } from "@/components/brand/HolidayHours"
 import { LocationMap } from "@/components/brand/LocationMap"
 import {
   Avocado,
@@ -365,7 +366,10 @@ export default function HomePage() {
                     {LOCATION.phoneFormatted}
                   </a>
                 </p>
-                <p>Mon&ndash;Sat 8:00 AM &ndash; 7:00 PM | Sun 8:00 AM &ndash; 5:00 PM</p>
+                <div>
+                  <p>Mon&ndash;Sat 8:00 AM &ndash; 7:00 PM | Sun 8:00 AM &ndash; 5:00 PM</p>
+                  <HoursExtras />
+                </div>
               </div>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Button asChild className="bg-berry-500 hover:bg-berry-400">

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { BreadcrumbSchema } from "@/components/seo/BreadcrumbSchema"
 import { RestaurantJsonLd } from "@/components/seo/RestaurantJsonLd"
 import { BRAND, LOCATION } from "@/lib/locations"
+import { HoursExtras } from "@/components/brand/HolidayHours"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
@@ -125,7 +126,10 @@ export default function AboutPage() {
                 {LOCATION.phoneFormatted}
               </a>
             </p>
-            <p>Mon&ndash;Sat 8:00 AM &ndash; 7:00 PM | Sun 8:00 AM &ndash; 5:00 PM</p>
+            <div>
+              <p>Mon&ndash;Sat 8:00 AM &ndash; 7:00 PM | Sun 8:00 AM &ndash; 5:00 PM</p>
+              <HoursExtras />
+            </div>
           </div>
           <div className="mt-8 flex flex-wrap gap-4">
             <Button asChild className="bg-berry-500 hover:bg-berry-400">

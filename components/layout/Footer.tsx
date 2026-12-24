@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { MapPin, Phone, Clock, Instagram, Facebook } from "lucide-react"
 import { LOCATION, SOCIAL, BRAND } from "@/lib/locations"
+import { HoursExtras } from "@/components/brand/HolidayHours"
 import { Separator } from "@/components/ui/separator"
 
 export function Footer() {
@@ -75,11 +76,12 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-2">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sunrise-400" />
-                <span>
+                <div>
                   Mon&ndash;Sat: {LOCATION.hours[0].open} - {LOCATION.hours[0].close}
                   <br />
                   Sun: {LOCATION.hours[6].open} - {LOCATION.hours[6].close}
-                </span>
+                  <HoursExtras tone="footer" />
+                </div>
               </li>
             </ul>
           </div>
